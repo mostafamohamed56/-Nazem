@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> نظّم | Nazem </title>
+    <link rel="icon" type="image/x-icon" href="239edd18824523.562cfeeb058bf.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- <h1> نظّم وقتك </h1> -->
+        <div class="wrapper">
+            <svg>
+                <text x="50%" y="50%" dy=".35em" text-anchor="middle">
+                    نظّم وقتك
+                </text>
+            </svg>
+        </div>
+        <div class="date" id="currentDate"></div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('tasks')">📋 المهام</button>
+            <button class="tab" onclick="switchTab('habits')">✅ العادات</button>
+            <button class="tab" onclick="switchTab('timer')">⏱️ مؤقت</button>
+            <button class="tab" onclick="switchTab('goals')">🎯 الأهداف</button>
+            <button class="tab" onclick="switchTab('notes')">📝 ملاحظات</button>
+        </div>
+
+        <!-- قسم المهام -->
+        <div id="tasks" class="tab-content active">
+            <div class="add-task">
+                <input type="text" id="taskInput" placeholder="أضف مهمة جديدة...">
+                <input type="time" id="taskTime">
+                <select id="taskCategory">
+                    <option value="work">عمل</option>
+                    <option value="personal">شخصي</option>
+                    <option value="health">صحة</option>
+                    <option value="study">دراسة</option>
+                    <option value="other">أخرى</option>
+                </select>
+                <select id="taskPriority">
+                    <option value="low">عادي</option>
+                    <option value="medium">مهم</option>
+                    <option value="high">عاجل</option>
+                </select>
+                <button onclick="addTask()">إضافة</button>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterTasks('all')">الكل</button>
+                <button class="filter-btn" onclick="filterTasks('active')">قيد التنفيذ</button>
+                <button class="filter-btn" onclick="filterTasks('completed')">منتهية</button>
+                <button class="filter-btn" onclick="filterTasks('work')">عمل</button>
+                <button class="filter-btn" onclick="filterTasks('personal')">شخصي</button>
+            </div>
+
+            <ul class="task-list" id="taskList"></ul>
+        </div>
+
+        <!-- قسم العادات -->
+        <div id="habits" class="tab-content">
+            <div class="add-task">
+                <input type="text" id="habitInput" placeholder="أضف عادة جديدة...">
+                <button onclick="addHabit()">إضافة عادة</button>
+            </div>
+            <div class="habits-grid" id="habitsList"></div>
+        </div>
+
+        <!-- قسم المؤقت -->
+        <div id="timer" class="tab-content">
+            <div class="timer-display" id="timerDisplay">30:00</div>
+            <div class="timer-controls">
+                <button onclick="startTimer()">▶️ بدء</button>
+                <button onclick="pauseTimer()">⏸️ إيقاف</button>
+                <button onclick="resetTimer()">🔄 إعادة</button>
+            </div>
+            <div class="timer-presets">
+                <button onclick="setTimer(25)">🍅 طعام (25د)</button>
+                <button onclick="setTimer(5)">☕ استراحة قصيرة (5د)</button>
+                <button onclick="setTimer(15)">☕ استراحة طويلة (15د)</button>
+                <button onclick="setTimer(45)">🎯 تركيز (45د)</button>
+            </div>
+        </div>
+
+        <!-- قسم الأهداف -->
+        <div id="goals" class="tab-content">
+            <div class="add-task">
+                <input type="text" id="goalInput" placeholder="هدف جديد...">
+                <input type="number" id="goalTarget" placeholder="الهدف (رقم)" min="1">
+                <button onclick="addGoal()">إضافة هدف</button>
+            </div>
+            <div id="goalsList"></div>
+        </div>
+
+        <!-- قسم الملاحظات -->
+        <div id="notes" class="tab-content">
+            <textarea class="notes-area" id="dailyNotes" placeholder="اكتب ملاحظاتك اليومية هنا... ستحفظ تلقائياً"></textarea>
+        </div>
+
+        <!-- الإحصائيات -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalTasks">0</div>
+                <div>إجمالي المهام</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completedTasks">0</div>
+                <div>منجز اليوم</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="habitsStreak">0</div>
+                <div>أيام العادات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="productivity">0%</div>
+                <div>الإنتاجية</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
